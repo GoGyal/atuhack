@@ -145,6 +145,19 @@ const ContactSection = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              {error && (
+                <div className="p-3 bg-red-500/10 border border-red-500/50 text-red-500 text-sm font-mono">
+                  {error}
+                </div>
+              )}
+
+              {submitted && (
+                <div className="p-3 bg-green-500/10 border border-green-500/50 text-green-500 text-sm font-mono flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4" />
+                  Message sent successfully!
+                </div>
+              )}
+
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-neutral-500 text-sm font-mono mb-2 block">
