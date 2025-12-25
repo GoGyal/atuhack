@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status, Depends, Query
 from typing import List, Optional
 from datetime import datetime
 from models.user import UserResponse, UserRole, AdminUserUpdate
-from utils.auth import get_current_admin
+from utils.auth import get_current_admin, get_current_user
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 
