@@ -15,15 +15,7 @@ const AdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [needsInit, setNeedsInit] = useState(false);
-  const [initForm, setInitForm] = useState({
-    email: '',
-    username: '',
-    fullName: '',
-    password: '',
-    confirmPassword: ''
-  });
-  const { adminLogin, initAdmin } = useAuth();
+  const { adminLogin } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
