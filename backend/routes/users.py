@@ -150,3 +150,31 @@ async def delete_user(
     await db.comments.delete_many({"user_id": user_id})
     
     return {"message": "User deleted successfully"}
+
+
+# User profile update (for logged in user)
+@router.put("/profile")
+async def update_own_profile(
+    update_data: dict,
+    current_user: dict = Depends(get_current_user)
+):
+    """Update own profile"""
+    allowed_fields = ["full_name", "bio", "avatar_url"]
+    update_dict = {k: v for k, v in update_data.items() if k in allowed_fields and v is not None}
+    update_dict["updated_at"] = datetime.utcnow()
+    
+    await db.users.update_one(
+        {"id": current_user["user_id"]},
+        {"$set": update_dict}
+    )
+    
+    updated = await db.users.find_one({"id": current_user["user_id"]})
+    return {
+        "id": updated["id"],
+        "email": updated["email"],
+        "username": updated["username"],
+        "full_name": updated.get("full_name"),
+        "bio": updated.get("bio"),
+        "avatar_url": updated.get("avatar_url"),
+        "role": updated["role"]
+    }
