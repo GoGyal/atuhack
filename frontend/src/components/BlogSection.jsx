@@ -66,7 +66,7 @@ const BlogSection = () => {
                 <div className="flex items-center gap-4 mb-4 text-neutral-500 text-sm font-mono">
                   <span className="flex items-center gap-1">
                     <Calendar className="w-4 h-4" />
-                    {formatDate(post.date)}
+                    {formatDate(post.published_at || post.date)}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-4 h-4" />
