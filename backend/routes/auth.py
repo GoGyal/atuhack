@@ -251,50 +251,12 @@ async def create_admin(user_data: UserCreate, current_user: dict = Depends(get_c
     }
 
 
-# Initialize first admin if none exists
+# Initialize first admin if none exists - DISABLED after initial setup
+# Admin account is pre-configured. New admins can only be created by existing admins.
 @router.post("/init-admin", response_model=dict)
 async def init_admin(user_data: UserCreate):
-    """Initialize first admin user (only works if no admins exist)"""
-    # Check if any admin exists
-    existing_admin = await db.users.find_one({"role": "admin"})
-    if existing_admin:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Admin already exists. Use admin login."
-        )
-    
-    # Check if email exists
-    existing_user = await db.users.find_one({"email": user_data.email})
-    if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email already registered"
-        )
-    
-    # Create admin user
-    user = UserInDB(
-        email=user_data.email,
-        username=user_data.username,
-        full_name=user_data.full_name,
-        hashed_password=get_password_hash(user_data.password),
-        role=UserRole.ADMIN
+    """Initialize first admin user - DISABLED"""
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail="Admin initialization is disabled. Contact the site administrator."
     )
-    
-    await db.users.insert_one(user.dict())
-    
-    # Generate tokens
-    access_token = create_access_token({
-        "sub": user.id,
-        "email": user.email,
-        "role": user.role.value,
-        "username": user.username
-    })
-    refresh_token = create_refresh_token({"sub": user.id})
-    
-    return {
-        "message": "First admin created successfully",
-        "access_token": access_token,
-        "refresh_token": refresh_token,
-        "token_type": "bearer",
-        "user": UserResponse(**user.dict()).dict()
-    }
