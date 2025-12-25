@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { ExternalLink, Github, Code } from 'lucide-react';
 import { Button } from './ui/button';
 import { projectsData as mockProjectsData } from '../data/mock';
