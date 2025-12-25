@@ -75,6 +75,41 @@ const Navbar = () => {
             >
               Get In Touch
             </Button>
+
+            {/* Auth Section */}
+            {isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="flex items-center gap-2 text-neutral-400 hover:text-white transition-colors">
+                    <div className="w-8 h-8 bg-red-600 rounded flex items-center justify-center text-white font-bold text-sm">
+                      {user?.username?.[0]?.toUpperCase() || 'U'}
+                    </div>
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="bg-neutral-900 border-neutral-800">
+                  {isAdmin() && (
+                    <DropdownMenuItem
+                      onClick={() => navigate('/admin')}
+                      className="text-neutral-300 focus:text-white focus:bg-neutral-800 cursor-pointer"
+                    >
+                      <Shield className="w-4 h-4 mr-2" />
+                      Admin Dashboard
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem
+                    onClick={() => { logout(); navigate('/'); }}
+                    className="text-red-500 focus:text-red-400 focus:bg-red-500/10 cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link to="/login" className="text-neutral-400 hover:text-white font-mono text-sm transition-colors">
+                Login
+              </Link>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
