@@ -68,9 +68,23 @@ async def signup(user_data: UserCreate):
 @router.post("/login", response_model=dict)
 async def login(credentials: UserLogin):
     """Login user"""
-    user = await db.users.find_one({"email": credentials.email})
+    import logging
+    logger = logging.getLogger(__name__)
     
-    if not user or not verify_password(credentials.password, user["hashed_password"]):
+    user = await db.users.find_one({"email": credentials.email})
+    logger.info(f"Login attempt for: {credentials.email}")
+    logger.info(f"User found: {user is not None}")
+    
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+    
+    password_valid = verify_password(credentials.password, user["hashed_password"])
+    logger.info(f"Password valid: {password_valid}")
+    
+    if not password_valid:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
