@@ -54,7 +54,7 @@ const BlogSection = () => {
 
         {/* Blog Grid */}
         <div className="grid md:grid-cols-2 gap-6">
-          {blogData.map((post, index) => (
+          {posts.map((post, index) => (
             <article
               key={post.id}
               className={`group bg-neutral-950 border border-neutral-800 hover:border-red-600/50 transition-all duration-300 ${
