@@ -112,12 +112,14 @@ const BlogSection = () => {
 
         {/* View All Link */}
         <div className="mt-12 text-center">
-          <Button
-            variant="outline"
-            className="bg-transparent border border-neutral-700 text-white font-mono px-8 py-3 rounded-none hover:bg-neutral-900 hover:border-neutral-600 transition-all"
-          >
-            View All Articles
-          </Button>
+          <Link to="/blog">
+            <Button
+              variant="outline"
+              className="bg-transparent border border-neutral-700 text-white font-mono px-8 py-3 rounded-none hover:bg-neutral-900 hover:border-neutral-600 transition-all"
+            >
+              View All Articles
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
