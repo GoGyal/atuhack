@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-import { Send, Mail, MapPin, Github, Twitter, Linkedin, Terminal } from 'lucide-react';
+import { Send, Mail, MapPin, Github, Twitter, Linkedin, Terminal, CheckCircle } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { profileData } from '../data/mock';
+import axios from 'axios';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +17,7 @@ const ContactSection = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -22,16 +26,21 @@ const ContactSection = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Mock submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setError('');
+
+    try {
+      await axios.post(`${API_URL}/api/contact`, formData);
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSubmitted(false), 3000);
-    }, 1500);
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Failed to send message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
