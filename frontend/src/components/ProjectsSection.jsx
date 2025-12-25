@@ -147,12 +147,14 @@ const ProjectsSection = () => {
 
         {/* View All Link */}
         <div className="mt-12 text-center">
-          <Button
-            variant="outline"
-            className="bg-transparent border border-neutral-700 text-white font-mono px-8 py-3 rounded-none hover:bg-neutral-900 hover:border-neutral-600 transition-all"
-          >
-            View All Projects
-          </Button>
+          <Link to="/projects">
+            <Button
+              variant="outline"
+              className="bg-transparent border border-neutral-700 text-white font-mono px-8 py-3 rounded-none hover:bg-neutral-900 hover:border-neutral-600 transition-all"
+            >
+              View All Projects
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
