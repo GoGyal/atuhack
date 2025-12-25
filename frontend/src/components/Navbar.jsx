@@ -124,11 +124,11 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       <div
-        className={`md:hidden absolute top-16 left-0 right-0 bg-black/98 border-b border-neutral-800 transition-all duration-300 ${
-          isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+        className={`md:hidden absolute top-16 left-0 right-0 bg-black border-b border-neutral-800 transition-all duration-300 z-50 ${
+          isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
       >
-        <div className="px-4 py-4 space-y-3">
+        <div className="px-4 py-4 space-y-3 bg-black">
           {navLinks.map((link) => (
             <button
               key={link.name}
