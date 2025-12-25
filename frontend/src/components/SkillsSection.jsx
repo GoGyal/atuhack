@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { skillsData } from '../data/mock';
+import { skillsData as mockSkillsData } from '../data/mock';
+import axios from 'axios';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
 
 const SkillBar = ({ name, level, isVisible }) => {
   const [width, setWidth] = useState(0);
