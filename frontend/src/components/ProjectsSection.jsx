@@ -1,17 +1,44 @@
-import React, { useState } from 'react';
-import { ExternalLink, Github, Code, Filter } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ExternalLink, Github, Code } from 'lucide-react';
 import { Button } from './ui/button';
-import { projectsData } from '../data/mock';
+import { projectsData as mockProjectsData } from '../data/mock';
+import axios from 'axios';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
 
 const ProjectsSection = () => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const categories = ['All', 'Malware Analysis', 'Binary Exploitation', 'Tool Development'];
 
+  useEffect(() => {
+    fetchProjects();
+  }, []);
+
+  const fetchProjects = async () => {
+    try {
+      const response = await axios.get(`${API_URL}/api/projects`);
+      if (response.data && response.data.length > 0) {
+        setProjects(response.data);
+      } else {
+        // Use mock data if no projects in DB
+        setProjects(mockProjectsData);
+      }
+    } catch (error) {
+      console.error('Failed to fetch projects:', error);
+      // Fallback to mock data
+      setProjects(mockProjectsData);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const filteredProjects =
     activeFilter === 'All'
-      ? projectsData
-      : projectsData.filter((p) => p.category === activeFilter);
+      ? projects
+      : projects.filter((p) => p.category === activeFilter);
 
   return (
     <section id="projects" className="py-24 bg-black">
