@@ -15,22 +15,6 @@ const AdminLogin = () => {
   const { adminLogin } = useAuth();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    checkAdminExists();
-  }, []);
-
-  const checkAdminExists = async () => {
-    try {
-      const response = await axios.get(`${API_URL}/api/users/admin/count`);
-      if (response.data.admins === 0) {
-        setNeedsInit(true);
-      }
-    } catch (err) {
-      // If error, assume we need to init (no admins yet)
-      setNeedsInit(true);
-    }
-  };
-
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
