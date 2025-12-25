@@ -1,5 +1,10 @@
 import React from "react";
 import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+// Public pages
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import AboutSection from "./components/AboutSection";
@@ -9,9 +14,26 @@ import BlogSection from "./components/BlogSection";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 
-function App() {
+// Auth pages
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import AdminLogin from "./pages/AdminLogin";
+
+// Admin pages
+import DashboardLayout from "./pages/admin/DashboardLayout";
+import Overview from "./pages/admin/Overview";
+import BlogList from "./pages/admin/BlogList";
+import BlogEditor from "./pages/admin/BlogEditor";
+import ProjectsManager from "./pages/admin/ProjectsManager";
+import SkillsManager from "./pages/admin/SkillsManager";
+import ContactInbox from "./pages/admin/ContactInbox";
+import UsersManager from "./pages/admin/UsersManager";
+import Analytics from "./pages/admin/Analytics";
+
+// Home page component
+const HomePage = () => {
   return (
-    <div className="App bg-black min-h-screen">
+    <div className="bg-black min-h-screen">
       <Navbar />
       <main>
         <HeroSection />
@@ -23,6 +45,44 @@ function App() {
       </main>
       <Footer />
     </div>
+  );
+};
+
+function App() {
+  return (
+    <AuthProvider>
+      <div className="App bg-black min-h-screen">
+        <BrowserRouter>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+
+            {/* Admin Routes */}
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute adminOnly>
+                  <DashboardLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Overview />} />
+              <Route path="blog" element={<BlogList />} />
+              <Route path="blog/new" element={<BlogEditor />} />
+              <Route path="blog/edit/:id" element={<BlogEditor />} />
+              <Route path="projects" element={<ProjectsManager />} />
+              <Route path="skills" element={<SkillsManager />} />
+              <Route path="contacts" element={<ContactInbox />} />
+              <Route path="users" element={<UsersManager />} />
+              <Route path="analytics" element={<Analytics />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </div>
+    </AuthProvider>
   );
 }
 
