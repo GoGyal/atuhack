@@ -116,14 +116,14 @@ const ProjectsSection = () => {
               </div>
 
               {/* Code Snippet */}
-              {project.codeSnippet && (
+              {(project.code_snippet || project.codeSnippet) && (
                 <div className="p-4 bg-neutral-900/50 flex-1">
                   <div className="flex items-center gap-2 mb-3">
                     <Code className="w-4 h-4 text-neutral-500" />
                     <span className="text-neutral-500 font-mono text-xs">snippet</span>
                   </div>
                   <pre className="text-xs text-neutral-400 font-mono overflow-x-auto">
-                    <code>{project.codeSnippet}</code>
+                    <code>{project.code_snippet || project.codeSnippet}</code>
                   </pre>
                 </div>
               )}
