@@ -70,7 +70,7 @@ const BlogSection = () => {
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-4 h-4" />
-                    {post.readTime}
+                    {post.read_time || post.readTime} min read
                   </span>
                 </div>
 
