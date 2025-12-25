@@ -35,7 +35,23 @@ const SkillBar = ({ name, level, isVisible }) => {
 const SkillsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState(0);
+  const [skillsData, setSkillsData] = useState({ categories: mockSkillsData.categories });
   const sectionRef = useRef(null);
+
+  useEffect(() => {
+    fetchSkills();
+  }, []);
+
+  const fetchSkills = async () => {
+    try {
+      const response = await axios.get(`${API_URL}/api/skills`);
+      if (response.data && response.data.length > 0) {
+        setSkillsData({ categories: response.data });
+      }
+    } catch (error) {
+      console.error('Failed to fetch skills:', error);
+    }
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
