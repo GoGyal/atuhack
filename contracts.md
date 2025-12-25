@@ -96,9 +96,15 @@ Get current user (requires auth token)
 - ✅ Auth system - JWT-based authentication
 - ✅ Admin dashboard - All CRUD operations
 - ✅ Blog editor with TipTap rich text editor
-- ⏳ Public blog page needs to fetch from backend
-- ⏳ Projects section needs backend integration
-- ⏳ Skills section needs backend integration
+- ✅ Projects section - fetches from backend (fallback to mock)
+- ✅ Skills section - fetches from backend (fallback to mock)
+- ✅ Blog section - fetches from backend (fallback to mock)
+- ✅ Admin init endpoint disabled for security
+
+## Admin Credentials
+- Email: atula0616@gmail.com
+- Username: neverstare
+- Password: A#0616@5689a
 
 ## Database Collections
 - users
