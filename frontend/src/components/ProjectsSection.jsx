@@ -87,9 +87,9 @@ const ProjectsSection = () => {
                     {project.category}
                   </span>
                   <div className="flex gap-2">
-                    {project.github && (
+                    {project.github_url && (
                       <a
-                        href={project.github}
+                        href={project.github_url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-neutral-500 hover:text-white transition-colors"
@@ -97,9 +97,9 @@ const ProjectsSection = () => {
                         <Github className="w-5 h-5" />
                       </a>
                     )}
-                    {project.link && (
+                    {project.live_url && (
                       <a
-                        href={project.link}
+                        href={project.live_url}
                         className="text-neutral-500 hover:text-white transition-colors"
                       >
                         <ExternalLink className="w-5 h-5" />
