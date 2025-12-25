@@ -1,9 +1,35 @@
-import React from 'react';
-import { Calendar, Clock, ArrowRight, Tag } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
-import { blogData } from '../data/mock';
+import { blogData as mockBlogData } from '../data/mock';
+import axios from 'axios';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
 
 const BlogSection = () => {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchPosts();
+  }, []);
+
+  const fetchPosts = async () => {
+    try {
+      const response = await axios.get(`${API_URL}/api/blog/posts?limit=4`);
+      if (response.data && response.data.length > 0) {
+        setPosts(response.data);
+      } else {
+        setPosts(mockBlogData);
+      }
+    } catch (error) {
+      console.error('Failed to fetch posts:', error);
+      setPosts(mockBlogData);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const formatDate = (dateStr) => {
     return new Date(dateStr).toLocaleDateString('en-US', {
       month: 'short',
