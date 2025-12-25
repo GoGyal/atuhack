@@ -87,6 +87,13 @@ const Navbar = () => {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="bg-neutral-900 border-neutral-800">
+                  <DropdownMenuItem
+                    onClick={() => navigate('/profile')}
+                    className="text-neutral-300 focus:text-white focus:bg-neutral-800 cursor-pointer"
+                  >
+                    <User className="w-4 h-4 mr-2" />
+                    My Profile
+                  </DropdownMenuItem>
                   {isAdmin() && (
                     <DropdownMenuItem
                       onClick={() => navigate('/admin')}
